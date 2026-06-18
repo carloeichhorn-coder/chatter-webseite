@@ -1,0 +1,229 @@
+/* =====================================================
+   A$R UNIVERSITÄT — Design Tokens
+   Color + Type primitives + semantic CSS variables
+   ===================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap");
+
+:root {
+  /* ------------- BRAND COLORS ------------- */
+  --gold:           #D4A017;   /* primary brand / CTAs / glow */
+  --gold-2:         #F5C842;   /* highlight gold / particles */
+  --gold-deep:      #A07A0F;   /* darker gold, borders */
+  --gold-soft:      rgba(212,160,23,0.20);   /* faint gold tint */
+  --gold-faint:     rgba(212,160,23,0.07);   /* card tint backgrounds */
+
+  --black:          #0A0A0A;   /* default UI black */
+  --black-deep:     #050505;   /* page background */
+  --black-pure:     #000000;
+  --gray-900:       #111111;
+  --gray-800:       #1A1A1A;   /* card surface */
+  --gray-700:       #252525;   /* elevated surface */
+  --gray-600:       #333333;
+  --gray-500:       #4A4A45;
+  --gray-400:       #6B6B65;
+  --gray-300:       #888880;   /* muted text */
+  --gray-200:       #BBB5A8;   /* body text */
+  --gray-100:       #C8C4BC;   /* soft body */
+  --off-white:      #F0EDE8;   /* primary on-dark text */
+
+  --accent-red:     #C0392B;   /* warnings, glitch */
+  --accent-success: #5CB85C;
+
+  /* ------------- SEMANTIC COLOR TOKENS ------------- */
+  --bg:             var(--black-deep);
+  --bg-elevated:    var(--gray-800);
+  --bg-elevated-2:  var(--gray-700);
+  --surface-tint:   var(--gold-faint);
+
+  --fg-1:           var(--off-white);       /* primary text */
+  --fg-2:           var(--gray-200);        /* body */
+  --fg-3:           var(--gray-300);        /* muted, captions */
+  --fg-accent:      var(--gold);            /* gold accent text */
+  --fg-accent-2:    var(--gold-2);          /* highlight inside body */
+
+  --border-subtle:  rgba(255,255,255,0.05);
+  --border-gold:    rgba(212,160,23,0.25);
+  --border-gold-strong: rgba(212,160,23,0.50);
+
+  --on-gold:        var(--black);           /* text on gold buttons */
+
+  /* ------------- TYPE FAMILIES ------------- */
+  --font-display:   "Bebas Neue", "Barlow Condensed", Impact, sans-serif;
+  --font-condensed: "Barlow Condensed", "Oswald", Impact, sans-serif;
+  --font-body:      "Barlow", "Inter", system-ui, sans-serif;
+  --font-mono:      ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+  /* ------------- TYPE SCALE ------------- */
+  /* Bebas-Neue display (compressed caps) */
+  --fs-hero:        clamp(56px, 12vw, 110px);   /* @kind font */ /* hero title */
+  --fs-display-1:   clamp(40px, 7vw, 72px);     /* @kind font */ /* section heroes */
+  --fs-display-2:   clamp(36px, 6vw, 60px);     /* @kind font */ /* section titles */
+  --fs-display-3:   40px;                       /* mentor names */
+  --fs-display-4:   32px;                       /* small display */
+
+  /* Barlow Condensed eyebrows / labels */
+  --fs-eyebrow:     11px;     /* small caps label */
+  --fs-label:       13px;
+  --fs-tag:         12px;
+
+  /* Body */
+  --fs-body-lg:     17px;
+  --fs-body:        15px;
+  --fs-body-sm:     14px;
+  --fs-caption:     12px;
+
+  /* ------------- TYPE WEIGHT / LETTERSPACING ------------- */
+  --ls-display:     0.02em;   /* hero / titles */
+  --ls-display-wide:0.05em;   /* hero stylized */
+  --ls-eyebrow:     0.42em;   /* 4-5px @ 11px */
+  --ls-label:       0.35em;
+  --ls-button:      0.18em;
+  --ls-body:        0;          /* @kind font */
+
+  /* ------------- SPACING ------------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  32px;
+  --space-8:  40px;
+  --space-9:  48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+
+  /* ------------- RADII ------------- */
+  /* The brand uses ZERO rounded corners on cards / buttons.
+     Pills appear only on tiny avatars + status dots.        */
+  --radius-0:  0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;     /* avatars + status dots only */
+
+  /* ------------- SHADOWS / GLOW ------------- */
+  --glow-gold-sm:   0 0 12px rgba(212,160,23,0.35);
+  --glow-gold-md:   0 0 30px rgba(212,160,23,0.45);
+  --glow-gold-lg:   0 0 60px rgba(212,160,23,0.55);
+  --shadow-card:    0 4px 24px rgba(0,0,0,0.45);
+  --shadow-cta:     0 8px 30px rgba(212,160,23,0.40);
+  --shadow-inset:   inset 0 0 80px rgba(0,0,0,0.6);
+
+  /* ------------- GRADIENTS ------------- */
+  --grad-card:        linear-gradient(135deg, #111 0%, #1A1A1A 100%); /* @kind color */
+  --grad-card-cta:    linear-gradient(90deg, rgba(212,160,23,0.15) 0%, rgba(212,160,23,0.05) 100%); /* @kind color */
+  --grad-gold:        linear-gradient(135deg, var(--gold), var(--gold-2)); /* @kind color */
+  --grad-hero-vignette: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,160,23,0.12) 0%, transparent 70%); /* @kind color */
+  --grad-section-line:  linear-gradient(90deg, var(--gold), transparent); /* @kind color */
+
+  /* ------------- MOTION ------------- */
+  --ease-out:       cubic-bezier(0.22, 1, 0.36, 1);  /* @kind other */
+  --ease-in:        cubic-bezier(0.55, 0, 1, 0.45);  /* @kind other */
+  --ease-in-out:    cubic-bezier(0.65, 0, 0.35, 1);  /* @kind other */
+  --dur-fast:       0.2s;   /* @kind other */
+  --dur-base:       0.35s;  /* @kind other */
+  --dur-slow:       0.7s;   /* @kind other */
+
+  /* ------------- CLIP / SHAPES ------------- */
+  /* Diagonally-clipped button (parallelogram-ish) */
+  --clip-btn: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%); /* @kind other */
+  /* Hexagonal avatar (Bebas-Neue feel) */
+  --clip-hex: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* @kind other */
+}
+
+/* =====================================================
+   SEMANTIC ELEMENT STYLES
+   ===================================================== */
+
+body {
+  background: var(--bg);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  line-height: 0.9;
+  letter-spacing: var(--ls-display-wide);
+  text-transform: uppercase;
+  color: var(--fg-1);
+  font-weight: 400;
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-2);
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--fg-1);
+  font-weight: 400;
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-3);
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--fg-1);
+  font-weight: 400;
+}
+
+h4, .h4 {
+  font-family: var(--font-condensed);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+
+.eyebrow, .label-cap {
+  font-family: var(--font-condensed);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-accent);
+}
+
+p { font-size: var(--fs-body); line-height: 1.7; color: var(--fg-2); }
+
+small, .caption {
+  font-size: var(--fs-caption);
+  color: var(--fg-3);
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: var(--fg-accent-2);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--gold-2); text-decoration: underline; text-underline-offset: 4px; }
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--fg-accent-2);
+  background: rgba(212,160,23,0.08);
+  padding: 2px 6px;
+}
+
+/* Stroke-text utility (hero accent) */
+.text-stroke {
+  -webkit-text-stroke: 2px var(--gold);
+  color: transparent;
+  filter: drop-shadow(0 0 20px rgba(212,160,23,0.6));
+}
+
+/* Gold-highlight inside body text */
+.hl { color: var(--fg-accent-2); font-weight: 600; }
